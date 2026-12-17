@@ -112,7 +112,7 @@
       setStatus('Contacting your PC…');
       const session = randHex(16);
       const replyTopic = `rdesk/${topicId}/c/${session}`;
-      client = mqtt.connect(brokerUrl, { clientId: 'rdc_' + randHex(8), clean: true, reconnectPeriod: 0, connectTimeout: 10000 });
+      client = mqtt.connect(brokerUrl, { clientId: 'rdc_' + randHex(8), clean: true, reconnectPeriod: 0, connectTimeout: 10000, timerVariant: 'native' });
 
       const answer = await new Promise((resolve, reject) => {
         const timer = setTimeout(() => reject(new Error('No reply from your PC. Is the agent running and online?')), 25000);
