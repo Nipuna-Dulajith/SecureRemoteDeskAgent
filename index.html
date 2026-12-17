@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self' blob:; connect-src wss:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>Secure Remote Desk</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="login" class="panel">
+  <h1>Secure Remote Desk</h1>
+  <p class="sub">End-to-end encrypted connection to your home PC</p>
+
+  <label for="deviceId">Device ID</label>
+  <input id="deviceId" autocomplete="off" spellcheck="false" placeholder="e.g. k7q2-9fmx-3pdt">
+
+  <label for="pass">Passphrase</label>
+  <input id="pass" type="password" autocomplete="off" spellcheck="false">
+
+  <label for="totp">6-digit code (authenticator app)</label>
+  <input id="totp" inputmode="numeric" maxlength="6" autocomplete="one-time-code">
+
+  <details>
+    <summary>Advanced</summary>
+    <label for="broker">Signalling broker (WSS)</label>
+    <input id="broker" spellcheck="false">
+    <label for="turn">TURN server (optional, for strict office firewalls)</label>
+    <input id="turn" spellcheck="false" placeholder="turns:turn.example.com:443?transport=tcp">
+    <div class="row">
+      <input id="turnUser" placeholder="TURN username" spellcheck="false">
+      <input id="turnPass" type="password" placeholder="TURN password">
+    </div>
+  </details>
+
+  <button id="connectBtn">Connect</button>
+  <p id="status" class="status"></p>
+  <p class="note">Your passphrase never leaves this browser. It is only used to derive the encryption key.</p>
+</div>
+
+<div id="session" class="hidden">
+  <div id="toolbar">
+    <span id="sessInfo">Connected</span>
+    <button data-combo="Meta">Win</button>
+    <button data-combo="Alt+Tab">Alt+Tab</button>
+    <button data-combo="Control+Shift+Escape">Task Mgr</button>
+    <button data-combo="Meta+KeyD">Show Desktop</button>
+    <button data-combo="Meta+KeyL" title="Locks your home PC (you will not be able to unlock it remotely)">Lock PC</button>
+    <button id="fsBtn">Fullscreen</button>
+    <button id="discBtn" class="danger">Disconnect</button>
+  </div>
+  <div id="stage">
+    <video id="screen" autoplay playsinline muted tabindex="0"></video>
+  </div>
+</div>
+
+<script src="mqtt.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

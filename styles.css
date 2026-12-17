@@ -1,0 +1,37 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #0f1419; color: #e6e9ee;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.hidden { display: none !important; }
+
+.panel { max-width: 420px; margin: 8vh auto; padding: 28px; background: #171e26;
+  border: 1px solid #263140; border-radius: 12px; }
+h1 { margin: 0 0 4px; font-size: 22px; }
+.sub { margin: 0 0 20px; color: #8a96a8; font-size: 14px; }
+label { display: block; font-size: 13px; color: #aab4c3; margin: 14px 0 6px; }
+input { width: 100%; padding: 10px 12px; background: #0f1419; color: #e6e9ee;
+  border: 1px solid #2d3a4b; border-radius: 8px; font-size: 15px; }
+input:focus { outline: 2px solid #3b82f6; border-color: transparent; }
+details { margin-top: 16px; font-size: 13px; color: #aab4c3; }
+summary { cursor: pointer; }
+.row { display: flex; gap: 8px; margin-top: 8px; }
+button { cursor: pointer; border: 0; border-radius: 8px; padding: 10px 14px;
+  background: #2563eb; color: #fff; font-size: 14px; }
+button:hover { background: #1d4ed8; }
+button:disabled { opacity: .5; cursor: default; }
+#connectBtn { width: 100%; margin-top: 22px; padding: 12px; font-size: 16px; }
+.status { min-height: 20px; margin: 14px 0 0; font-size: 14px; }
+.status.err { color: #f87171; }
+.status.ok { color: #4ade80; }
+.note { font-size: 12px; color: #6b7889; margin: 10px 0 0; }
+
+#session { position: fixed; inset: 0; display: flex; flex-direction: column; }
+#toolbar { display: flex; gap: 6px; align-items: center; padding: 6px 10px;
+  background: #171e26; border-bottom: 1px solid #263140; flex-wrap: wrap; }
+#toolbar button { padding: 6px 10px; font-size: 13px; background: #263140; }
+#toolbar button:hover { background: #33425a; }
+#toolbar .danger { background: #b91c1c; margin-left: auto; }
+#toolbar .danger:hover { background: #991b1b; }
+#sessInfo { font-size: 13px; color: #4ade80; margin-right: 8px; }
+#stage { flex: 1; min-height: 0; background: #000; display: flex; }
+#screen { width: 100%; height: 100%; object-fit: contain; outline: none; cursor: default; }
+:fullscreen #toolbar { display: none; }
